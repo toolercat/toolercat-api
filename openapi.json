@@ -1,0 +1,1220 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ToolerCat Public API",
+    "version": "1.0.0",
+    "description": "Free JSON API for payment and developer reference data: MCC, decline codes, chargeback reasons, test cards, HTTP statuses, ISO countries and currencies, card/IBAN validation, BIN/IP/VAT/FX/holiday lookups. No key needed. Fair use: 1000 requests per IP per day.",
+    "contact": {
+      "url": "https://toolercat.com/api/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://toolercat.com/api/v1"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://toolercat.com/api/"
+  },
+  "paths": {
+    "/mcc": {
+      "get": {
+        "operationId": "mcc",
+        "summary": "List Merchant Category Codes (ISO 18245)",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/mcc/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "high_risk",
+            "in": "query",
+            "required": false,
+            "description": "Only codes acquirers often treat as high-risk",
+            "schema": {
+              "type": "string"
+            },
+            "example": "true"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/mcc/{code}": {
+      "get": {
+        "operationId": "mcc_one",
+        "summary": "One MCC by its 4-digit code",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/mcc/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "4-digit MCC",
+            "schema": {
+              "type": "string"
+            },
+            "example": "5411"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/decline-codes": {
+      "get": {
+        "operationId": "declines",
+        "summary": "Card decline / response codes with retry advice",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/decline-codes/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "scheme",
+            "in": "query",
+            "required": false,
+            "description": "ISO 8583, Visa, Mastercard or Stripe",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ISO 8583"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "soft, hard or ok",
+            "schema": {
+              "type": "string"
+            },
+            "example": "soft"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/decline-codes/{code}": {
+      "get": {
+        "operationId": "declines_one",
+        "summary": "One decline code (e.g. 05, 51, do_not_honor)",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/decline-codes/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Response code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "51"
+          },
+          {
+            "name": "scheme",
+            "in": "query",
+            "required": false,
+            "description": "Narrow to one scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/chargeback-codes": {
+      "get": {
+        "operationId": "chargebacks",
+        "summary": "Visa and Mastercard chargeback reason codes",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/chargeback-codes/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "description": "Visa or Mastercard",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Visa"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Fraud, Authorization, Processing Error, Consumer Dispute",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Fraud"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/chargeback-codes/{code}": {
+      "get": {
+        "operationId": "chargebacks_one",
+        "summary": "One chargeback reason code (10.4, 4837…)",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/chargeback-codes/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Reason code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "10.4"
+          },
+          {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "description": "Visa or Mastercard",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/test-cards": {
+      "get": {
+        "operationId": "testcards",
+        "summary": "Stripe and Adyen test card numbers by scenario",
+        "tags": [
+          "Payments"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/test-cards/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "description": "Stripe or Adyen",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Stripe"
+          },
+          {
+            "name": "brand",
+            "in": "query",
+            "required": false,
+            "description": "Visa, Mastercard, Amex…",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Visa"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "success, decline, 3ds, fraud, debit, prepaid",
+            "schema": {
+              "type": "string"
+            },
+            "example": "3ds"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/card/validate": {
+      "get": {
+        "operationId": "card_validate",
+        "summary": "Luhn check, brand and length for a card number (test numbers only)",
+        "tags": [
+          "Validators"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/card-validator/"
+        },
+        "parameters": [
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "description": "Card number (or JSON body {\"number\": \"…\"} with POST)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "4242424242424242"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      },
+      "post": {
+        "operationId": "card_validate_post",
+        "summary": "Luhn check, brand and length for a card number (test numbers only)",
+        "tags": [
+          "Validators"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/card-validator/"
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "string",
+                    "example": "4242424242424242"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/iban/validate": {
+      "get": {
+        "operationId": "iban_validate",
+        "summary": "IBAN length, checksum, country, SEPA and bank code",
+        "tags": [
+          "Validators"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/iban-validator/"
+        },
+        "parameters": [
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "description": "IBAN (or JSON body {\"iban\": \"…\"} with POST)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "GB82WEST12345698765432"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      },
+      "post": {
+        "operationId": "iban_validate_post",
+        "summary": "IBAN length, checksum, country, SEPA and bank code",
+        "tags": [
+          "Validators"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/iban-validator/"
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "iban": {
+                    "type": "string",
+                    "example": "GB82WEST12345698765432"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/http-status": {
+      "get": {
+        "operationId": "http",
+        "summary": "HTTP status codes with causes and fixes",
+        "tags": [
+          "Developer"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/http-status-codes/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "class",
+            "in": "query",
+            "required": false,
+            "description": "1xx … 5xx",
+            "schema": {
+              "type": "string"
+            },
+            "example": "4xx"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/http-status/{code}": {
+      "get": {
+        "operationId": "http_one",
+        "summary": "One HTTP status: meaning, causes, fixes, webhook notes",
+        "tags": [
+          "Developer"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/http-status-codes/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "3-digit status",
+            "schema": {
+              "type": "string"
+            },
+            "example": "429"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/countries": {
+      "get": {
+        "operationId": "countries",
+        "summary": "ISO 3166 countries: alpha-2/3, numeric, phone code, currency, TLD",
+        "tags": [
+          "Reference"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/country-codes/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "description": "Only countries using this ISO 4217 code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "EUR"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/countries/{code}": {
+      "get": {
+        "operationId": "countries_one",
+        "summary": "One country by alpha-2, alpha-3 or numeric code",
+        "tags": [
+          "Reference"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/country-codes/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "CY, CYP or 196",
+            "schema": {
+              "type": "string"
+            },
+            "example": "CY"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/currencies": {
+      "get": {
+        "operationId": "currencies",
+        "summary": "ISO 4217 currencies: numeric code, symbol, minor units, countries",
+        "tags": [
+          "Reference"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/currency-codes/"
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter (all words must match)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max items (1–1000)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Skip items",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/currencies/{code}": {
+      "get": {
+        "operationId": "currencies_one",
+        "summary": "One currency by alphabetic or numeric code",
+        "tags": [
+          "Reference"
+        ],
+        "x-toolercat-kind": "static",
+        "externalDocs": {
+          "url": "https://toolercat.com/currency-codes/"
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "EUR or 978",
+            "schema": {
+              "type": "string"
+            },
+            "example": "EUR"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/bin/{bin}": {
+      "get": {
+        "operationId": "bin",
+        "summary": "Card BIN / IIN lookup: scheme, type, issuer, country",
+        "tags": [
+          "Live lookups"
+        ],
+        "x-toolercat-kind": "live",
+        "externalDocs": {
+          "url": "https://toolercat.com/bin-checker/"
+        },
+        "parameters": [
+          {
+            "name": "bin",
+            "in": "path",
+            "required": true,
+            "description": "First 6–8 digits",
+            "schema": {
+              "type": "string"
+            },
+            "example": "424242"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/ip/{ip}": {
+      "get": {
+        "operationId": "ip",
+        "summary": "IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller",
+        "tags": [
+          "Live lookups"
+        ],
+        "x-toolercat-kind": "live",
+        "externalDocs": {
+          "url": "https://toolercat.com/what-is-my-ip/"
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "description": "IPv4/IPv6 or \"me\"",
+            "schema": {
+              "type": "string"
+            },
+            "example": "8.8.8.8"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/vat/{number}": {
+      "get": {
+        "operationId": "vat",
+        "summary": "EU VAT number check via VIES",
+        "tags": [
+          "Live lookups"
+        ],
+        "x-toolercat-kind": "live",
+        "externalDocs": {
+          "url": "https://toolercat.com/vat-checker/"
+        },
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "description": "VAT with country prefix",
+            "schema": {
+              "type": "string"
+            },
+            "example": "IE6388047V"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/fx": {
+      "get": {
+        "operationId": "fx",
+        "summary": "Exchange rate (central bank reference rates)",
+        "tags": [
+          "Live lookups"
+        ],
+        "x-toolercat-kind": "live",
+        "externalDocs": {
+          "url": "https://toolercat.com/currency-converter/"
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "description": "Base currency",
+            "schema": {
+              "type": "string"
+            },
+            "example": "EUR"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "description": "Quote currency",
+            "schema": {
+              "type": "string"
+            },
+            "example": "USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    },
+    "/holidays/{country}/{year}": {
+      "get": {
+        "operationId": "holidays",
+        "summary": "Public holidays for a country and year",
+        "tags": [
+          "Live lookups"
+        ],
+        "x-toolercat-kind": "live",
+        "externalDocs": {
+          "url": "https://toolercat.com/business-days-calculator/"
+        },
+        "parameters": [
+          {
+            "name": "country",
+            "in": "path",
+            "required": true,
+            "description": "Alpha-2 code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "CY"
+          },
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "description": "2000–2100",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily free limit reached"
+          }
+        }
+      }
+    }
+  }
+}

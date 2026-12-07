@@ -1,0 +1,455 @@
+{
+  "info": {
+    "name": "ToolerCat Public API",
+    "description": "Free JSON API, no key. Docs: https://toolercat.com/api/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "https://toolercat.com/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "List Merchant Category Codes (ISO 18245)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/mcc?q=hotel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcc"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "hotel"
+                }
+              ]
+            },
+            "description": "List Merchant Category Codes (ISO 18245). Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One MCC by its 4-digit code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/mcc/5411",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcc",
+                "5411"
+              ],
+              "query": []
+            },
+            "description": "One MCC by its 4-digit code. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "Card decline / response codes with retry advice",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/decline-codes?type=hard",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "decline-codes"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "hard"
+                }
+              ]
+            },
+            "description": "Card decline / response codes with retry advice. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One decline code (e.g. 05, 51, do_not_honor)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/decline-codes/51",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "decline-codes",
+                "51"
+              ],
+              "query": []
+            },
+            "description": "One decline code (e.g. 05, 51, do_not_honor). Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "Visa and Mastercard chargeback reason codes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/chargeback-codes?network=Visa&category=Fraud",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chargeback-codes"
+              ],
+              "query": [
+                {
+                  "key": "network",
+                  "value": "Visa"
+                },
+                {
+                  "key": "category",
+                  "value": "Fraud"
+                }
+              ]
+            },
+            "description": "Visa and Mastercard chargeback reason codes. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One chargeback reason code (10.4, 4837…)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/chargeback-codes/10.4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chargeback-codes",
+                "10.4"
+              ],
+              "query": []
+            },
+            "description": "One chargeback reason code (10.4, 4837…). Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "Stripe and Adyen test card numbers by scenario",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/test-cards?provider=Stripe&tag=decline",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "test-cards"
+              ],
+              "query": [
+                {
+                  "key": "provider",
+                  "value": "Stripe"
+                },
+                {
+                  "key": "tag",
+                  "value": "decline"
+                }
+              ]
+            },
+            "description": "Stripe and Adyen test card numbers by scenario. Docs: https://toolercat.com/api/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validators",
+      "item": [
+        {
+          "name": "Luhn check, brand and length for a card number (test numbers only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/card/validate?number=4242424242424242",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "card",
+                "validate"
+              ],
+              "query": [
+                {
+                  "key": "number",
+                  "value": "4242424242424242"
+                }
+              ]
+            },
+            "description": "Luhn check, brand and length for a card number (test numbers only). Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "IBAN length, checksum, country, SEPA and bank code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/iban/validate?iban=GB82WEST12345698765432",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "iban",
+                "validate"
+              ],
+              "query": [
+                {
+                  "key": "iban",
+                  "value": "GB82WEST12345698765432"
+                }
+              ]
+            },
+            "description": "IBAN length, checksum, country, SEPA and bank code. Docs: https://toolercat.com/api/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developer",
+      "item": [
+        {
+          "name": "HTTP status codes with causes and fixes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/http-status?class=5xx",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "http-status"
+              ],
+              "query": [
+                {
+                  "key": "class",
+                  "value": "5xx"
+                }
+              ]
+            },
+            "description": "HTTP status codes with causes and fixes. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One HTTP status: meaning, causes, fixes, webhook notes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/http-status/429",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "http-status",
+                "429"
+              ],
+              "query": []
+            },
+            "description": "One HTTP status: meaning, causes, fixes, webhook notes. Docs: https://toolercat.com/api/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reference",
+      "item": [
+        {
+          "name": "ISO 3166 countries: alpha-2/3, numeric, phone code, currency, TLD",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/countries?currency=EUR",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "countries"
+              ],
+              "query": [
+                {
+                  "key": "currency",
+                  "value": "EUR"
+                }
+              ]
+            },
+            "description": "ISO 3166 countries: alpha-2/3, numeric, phone code, currency, TLD. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One country by alpha-2, alpha-3 or numeric code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/countries/CY",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "countries",
+                "CY"
+              ],
+              "query": []
+            },
+            "description": "One country by alpha-2, alpha-3 or numeric code. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "ISO 4217 currencies: numeric code, symbol, minor units, countries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/currencies?q=dollar",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "currencies"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "dollar"
+                }
+              ]
+            },
+            "description": "ISO 4217 currencies: numeric code, symbol, minor units, countries. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "One currency by alphabetic or numeric code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/currencies/EUR",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "currencies",
+                "EUR"
+              ],
+              "query": []
+            },
+            "description": "One currency by alphabetic or numeric code. Docs: https://toolercat.com/api/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Live lookups",
+      "item": [
+        {
+          "name": "Card BIN / IIN lookup: scheme, type, issuer, country",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/bin/424242",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "bin",
+                "424242"
+              ],
+              "query": []
+            },
+            "description": "Card BIN / IIN lookup: scheme, type, issuer, country. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/ip/8.8.8.8",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ip",
+                "8.8.8.8"
+              ],
+              "query": []
+            },
+            "description": "IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "EU VAT number check via VIES",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/vat/IE6388047V",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vat",
+                "IE6388047V"
+              ],
+              "query": []
+            },
+            "description": "EU VAT number check via VIES. Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "Exchange rate (central bank reference rates)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/fx?from=EUR&to=USD",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "fx"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "EUR"
+                },
+                {
+                  "key": "to",
+                  "value": "USD"
+                }
+              ]
+            },
+            "description": "Exchange rate (central bank reference rates). Docs: https://toolercat.com/api/"
+          }
+        },
+        {
+          "name": "Public holidays for a country and year",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/holidays/CY/2027",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "holidays",
+                "CY",
+                "2027"
+              ],
+              "query": []
+            },
+            "description": "Public holidays for a country and year. Docs: https://toolercat.com/api/"
+          }
+        }
+      ]
+    }
+  ]
+}
