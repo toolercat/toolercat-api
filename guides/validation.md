@@ -63,7 +63,6 @@ Call it on blur, not on every key press.
 
 ## More checks
 
-- BIN / issuer: `GET /api/v1/bin/424242` (scheme, type, bank, country)
 - EU VAT number: `GET /api/v1/vat/IE6388047V` (via VIES)
 
 Web tools: https://toolercat.com/card-validator/ · https://toolercat.com/iban-validator/

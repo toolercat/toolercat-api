@@ -116,5 +116,4 @@ More questions and use cases: [MCC code API on ToolerCat](https://toolercat.com/
 
 - [Card decline codes API](decline-codes-api.md)
 - [Chargeback reason codes API](chargeback-codes-api.md)
-- [BIN lookup API](bin-lookup-api.md)
 - [All endpoints](../README.md#apis)

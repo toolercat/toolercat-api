@@ -986,48 +986,6 @@
         }
       }
     },
-    "/bin/{bin}": {
-      "get": {
-        "operationId": "bin",
-        "summary": "Card BIN / IIN lookup: scheme, type, issuer, country",
-        "tags": [
-          "Live lookups"
-        ],
-        "x-toolercat-kind": "live",
-        "externalDocs": {
-          "url": "https://toolercat.com/bin-checker/"
-        },
-        "parameters": [
-          {
-            "name": "bin",
-            "in": "path",
-            "required": true,
-            "description": "First 6–8 digits",
-            "schema": {
-              "type": "string"
-            },
-            "example": "424242"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {}
-            }
-          },
-          "400": {
-            "description": "Bad request"
-          },
-          "404": {
-            "description": "Not found"
-          },
-          "429": {
-            "description": "Daily free limit reached"
-          }
-        }
-      }
-    },
     "/ip/{ip}": {
       "get": {
         "operationId": "ip",

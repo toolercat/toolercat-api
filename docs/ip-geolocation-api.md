@@ -111,7 +111,6 @@ More questions and use cases: [IP geolocation API on ToolerCat](https://toolerca
 
 ## Related
 
-- [BIN lookup API](bin-lookup-api.md)
 - [Country codes API (ISO 3166)](country-codes-api.md)
 - [EU VAT number validation API (VIES)](vat-validation-api.md)
 - [All endpoints](../README.md#apis)

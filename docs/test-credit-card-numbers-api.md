@@ -131,5 +131,4 @@ More questions and use cases: [Test credit card numbers API on ToolerCat](https:
 
 - [Credit card validation API (Luhn + brand)](credit-card-validation-api.md)
 - [Card decline codes API](decline-codes-api.md)
-- [BIN lookup API](bin-lookup-api.md)
 - [All endpoints](../README.md#apis)

@@ -250,20 +250,6 @@ Kind: static · Web tool: https://toolercat.com/currency-codes/
 
 ## Live lookups
 
-### `GET /api/v1/bin/{bin}`
-
-Card BIN / IIN lookup: scheme, type, issuer, country.
-
-| Parameter | In | Required | Description | Example |
-|---|---|---|---|---|
-| `bin` | path | yes | First 6–8 digits | `424242` |
-
-```bash
-curl "https://toolercat.com/api/v1/bin/424242"
-```
-
-Kind: live · Web tool: https://toolercat.com/bin-checker/
-
 ### `GET /api/v1/ip/{ip}`
 
 IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller.

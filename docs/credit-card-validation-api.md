@@ -130,6 +130,5 @@ More questions and use cases: [Credit card validation API (Luhn + brand) on Tool
 ## Related
 
 - [Test credit card numbers API](test-credit-card-numbers-api.md)
-- [BIN lookup API](bin-lookup-api.md)
 - [IBAN validation API](iban-validation-api.md)
 - [All endpoints](../README.md#apis)

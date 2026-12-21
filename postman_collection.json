@@ -351,24 +351,6 @@
       "name": "Live lookups",
       "item": [
         {
-          "name": "Card BIN / IIN lookup: scheme, type, issuer, country",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{base}}/bin/424242",
-              "host": [
-                "{{base}}"
-              ],
-              "path": [
-                "bin",
-                "424242"
-              ],
-              "query": []
-            },
-            "description": "Card BIN / IIN lookup: scheme, type, issuer, country. Docs: https://toolercat.com/api/"
-          }
-        },
-        {
           "name": "IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller",
           "request": {
             "method": "GET",

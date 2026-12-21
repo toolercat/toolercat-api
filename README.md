@@ -2,12 +2,12 @@
 
 [![Free](https://img.shields.io/badge/price-free-brightgreen)](https://toolercat.com/api/?utm_source=github&utm_medium=readme&utm_campaign=badge) [![No API key](https://img.shields.io/badge/auth-none-blue)](https://toolercat.com/api/?utm_source=github&utm_medium=readme&utm_campaign=badge) [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-6BA539)](https://toolercat.com/api/v1/openapi.json) [![CORS](https://img.shields.io/badge/CORS-enabled-orange)](#rules)
 
-Free REST API with JSON responses for **BIN lookup, IBAN validation, MCC codes, card decline codes, chargeback reason codes, test credit card numbers, credit card (Luhn) validation, IP geolocation, EU VAT (VIES) validation, exchange rates, public holidays, ISO country and currency codes and HTTP status codes**.
+Free REST API with JSON responses for **IBAN validation, MCC codes, card decline codes, chargeback reason codes, test credit card numbers, credit card (Luhn) validation, IP geolocation, EU VAT (VIES) validation, exchange rates, public holidays, ISO country and currency codes and HTTP status codes**.
 
 No sign-up. No API key. CORS enabled — call it from the browser, a backend or a test suite.
 
 ```bash
-curl https://toolercat.com/api/v1/bin/424242
+curl https://toolercat.com/api/v1/mcc/5411
 curl "https://toolercat.com/api/v1/iban/validate?iban=DE89370400440532013000"
 curl https://toolercat.com/api/v1/decline-codes/51
 ```
@@ -18,7 +18,6 @@ curl https://toolercat.com/api/v1/decline-codes/51
 
 | API | Endpoint | Docs |
 |---|---|---|
-| **BIN lookup API** — Send the first 6 to 8 digits of a card and get the card scheme, card type, issuing bank and country back as JSON | `/bin/{bin}` | [GitHub](docs/bin-lookup-api.md) · [site](https://toolercat.com/api/bin-lookup-api/?utm_source=github&utm_medium=readme&utm_campaign=table) |
 | **IBAN validation API** — Check an IBAN before you send a payout or create a SEPA mandate | `/iban/validate` | [GitHub](docs/iban-validation-api.md) · [site](https://toolercat.com/api/iban-validation-api/?utm_source=github&utm_medium=readme&utm_campaign=table) |
 | **MCC code API** — All merchant category codes (ISO 18245) with descriptions and a high-risk flag | `/mcc`, `/mcc/{code}` | [GitHub](docs/mcc-code-api.md) · [site](https://toolercat.com/api/mcc-code-api/?utm_source=github&utm_medium=readme&utm_campaign=table) |
 | **Card decline codes API** — Turn a decline code like 05, 51 or do_not_honor into a meaning, a soft or hard decline flag, retry advice and a message you can show the customer | `/decline-codes`, `/decline-codes/{code}` | [GitHub](docs/decline-codes-api.md) · [site](https://toolercat.com/api/decline-codes-api/?utm_source=github&utm_medium=readme&utm_campaign=table) |
@@ -61,7 +60,7 @@ curl "https://toolercat.com/api/v1/http-status?class=5xx"
 
 ## Rules
 
-- **Free limit:** 1,000 requests per IP per UTC day. Live lookups (BIN, IP, VAT, FX, holidays) also count toward the site lookup limit (300/day).
+- **Free limit:** 1,000 requests per IP per UTC day. Live lookups (IP, VAT, FX, holidays) also count toward the site lookup limit (300/day).
 - **Headers:** `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`; a `429` adds `Retry-After`.
 - **Lists:** `{ "count", "total", "offset", "data": [] }` with `q`, `limit` (1–1000), `offset`.
 - **Errors:** `{ "error": "not_found", "message": "…", "docs": "…" }` with 400, 404, 405, 429 or 503.
@@ -80,8 +79,6 @@ curl "https://toolercat.com/api/v1/http-status?class=5xx"
 
 - [Node.js: decline-aware retry policy](examples/node/decline-retry.mjs)
 - [Python: validate a CSV of IBANs](examples/python/validate_ibans.py)
-- [Bash: BIN lookup from the terminal](examples/bash/bin.sh)
-
 ## All endpoints
 
 **Payments**
@@ -113,7 +110,6 @@ curl "https://toolercat.com/api/v1/http-status?class=5xx"
 
 **Live lookups**
 
-- `GET /bin/{bin}` — Card BIN / IIN lookup: scheme, type, issuer, country
 - `GET /ip/{ip}` — IP geolocation: country, city, ASN, timezone. Use /ip/me for the caller
 - `GET /vat/{number}` — EU VAT number check via VIES
 - `GET /fx` — Exchange rate (central bank reference rates)
